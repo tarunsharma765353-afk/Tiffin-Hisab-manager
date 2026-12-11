@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173d35"><title>Tiffin Hisab Manager</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login" class="login-wrap">
+  <div class="login-card">
+    <div class="brand-icon">🍱</div><h1>Tiffin Hisab Manager</h1><p>Admin sign in with your Indian mobile number</p>
+    <label>Mobile number (+91)</label><input id="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" maxlength="10">
+    <div id="recaptcha-container"></div>
+    <button id="sendOtp">Send OTP</button>
+    <div id="otpArea" hidden><label>Enter OTP</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit OTP"><button id="verifyOtp">Verify & Sign in</button></div>
+    <p id="loginMsg" class="hint">Firebase setup is required before OTP login can work.</p>
+  </div>
+</div>
+<div id="app" hidden>
+<header><div><div class="brand">🍱 Tiffin Hisab Manager</div><small id="today"></small></div><button class="ghost" id="logout">Log out</button></header>
+<nav id="nav">
+<button data-page="dashboard" class="active">Dashboard</button><button data-page="customers">Customers</button><button data-page="entry">Daily Entry</button><button data-page="collection">Collection</button><button data-page="udhar">Udhar</button>
+</nav>
+<main>
+<section id="dashboard" class="page">
+<h2>Today's overview</h2><div class="stats">
+<div class="stat"><small>Customers</small><strong id="customerCount">0</strong></div>
+<div class="stat"><small>Today's entries</small><strong id="entryCount">0</strong></div>
+<div class="stat"><small>Collection</small><strong id="collectionTotal">₹0</strong></div>
+<div class="stat"><small>Outstanding</small><strong id="udharTotal">₹0</strong></div></div>
+<div class="panel"><h3>Quick actions</h3><div class="actions"><button data-go="entry">＋ Add daily entry</button><button class="secondary" data-go="customers">＋ Add customer</button></div></div>
+<div class="panel"><h3>Recent entries</h3><div id="recentEntries" class="empty">No entries saved today.</div></div>
+</section>
+<section id="customers" class="page" hidden>
+<h2>Customers</h2><div class="panel">
+<h3>Add customer</h3><div class="form-grid"><label>Customer name<input id="custName" placeholder="Full name"></label><label>Mobile (optional)<input id="custPhone" inputmode="numeric" placeholder="Mobile number"></label><label>Plan<select id="custPlan"><option>Daily</option><option>Half Month</option><option>Monthly</option></select></label><label>Default tiffin rate (₹)<input id="custRate" type="number" min="0" value="80"></label></div><button id="addCustomer">Save customer</button></div>
+<div class="panel"><input id="customerSearch" placeholder="Search customers..."><div id="customerList" class="list"></div></div>
+</section>
+<section id="entry" class="page" hidden>
+<h2>Daily tiffin entry</h2><div class="panel">
+<label>Customer<select id="entryCustomer"></select></label>
+<div class="form-grid two"><label>Date<input id="entryDate" type="date"></label><label>Rate per tiffin (₹)<input id="entryRate" type="number" min="0" value="80"></label></div>
+<div class="meal-grid"><div class="meal"><h3>Lunch</h3><label>Quantity<input id="lunchQty" type="number" min="0" value="0"></label></div><div class="meal"><h3>Dinner</h3><label>Quantity<input id="dinnerQty" type="number" min="0" value="0"></label></div></div>
+<h3>Extra items</h3><p class="muted">Edit the quantity and rate for each customer/day.</p>
+<div id="extras" class="extras"></div>
+<div class="add-extra"><input id="extraName" placeholder="Custom item name"><input id="extraRate" type="number" min="0" placeholder="Rate ₹"><input id="extraQty" type="number" min="0" value="1" placeholder="Qty"><button id="addExtra" class="secondary">Add item</button></div>
+<div class="form-grid two"><label>Amount received (₹)<input id="amountPaid" type="number" min="0" value="0"></label><label>Notes (optional)<input id="entryNotes" placeholder="e.g. no onion"></label></div>
+<div class="bill"><div><span>Lunch + Dinner</span><b id="mealAmount">₹0</b></div><div><span>Extras</span><b id="extrasAmount">₹0</b></div><div class="grand"><span>Total bill</span><strong id="billTotal">₹0</strong></div><div><span>Balance due</span><b id="billBalance">₹0</b></div></div>
+<button id="saveEntry">Save daily entry</button><p id="entryMsg" class="hint"></p>
+</div></section>
+<section id="collection" class="page" hidden><h2>Daily collection</h2><div class="panel"><label>Date<input id="collectionDate" type="date"></label><div class="big-total" id="collectionDayTotal">₹0</div><div id="collectionList" class="list"></div></div></section>
+<section id="udhar" class="page" hidden><h2>Customer udhar</h2><div class="panel"><div class="big-total" id="udharGrand">₹0</div><div id="udharList" class="list"></div></div></section>
+</main>
+<footer>Private admin account · Keep your Firebase project credentials private</footer>
+</div>
+<script type="module" src="app.js"></script>
+</body></html>
